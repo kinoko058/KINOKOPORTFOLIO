@@ -17,13 +17,6 @@
     --mouse-y: 0px;
 }
 
-html, body {
-    margin: 0;
-    padding: 0;
-    width: 100%;
-    overflow-x: hidden; /* 防止横スクロール */
-}
-
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
 body {
@@ -35,22 +28,20 @@ body {
     color: var(--text-main);
     min-height: 100vh;
     display: flex;
-    flex-direction: column;
-    align-items: center;
+    justify-content: center;
     padding: 2.5rem 1rem;
     line-height: 1.6;
-    overflow-x: hidden;
 }
 
 /* Background SVGs */
 .space-bg {
     position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
     z-index: -1; pointer-events: none; overflow: hidden;
-    background: transparent; /* Changed from purely black so the rich body gradients show! */
+    background: #010204; /* Absolute deep space */
     /* Subtle Neon Nebula Gradient */
     background-image: 
-        radial-gradient(circle at 10% 25%, rgba(0, 240, 255, 0.08) 0%, transparent 60%),
-        radial-gradient(circle at 90% 75%, rgba(244, 63, 94, 0.08) 0%, transparent 60%);
+        radial-gradient(circle at 10% 25%, rgba(0, 240, 255, 0.05) 0%, transparent 60%),
+        radial-gradient(circle at 90% 75%, rgba(244, 63, 94, 0.05) 0%, transparent 60%);
     opacity: 1;
 }
 
@@ -156,21 +147,10 @@ body {
     box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5), inset 0 0 15px rgba(255, 255, 255, 0.03);
     transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease, border-color 0.4s ease;
 }
-#totalBalanceCard {
-    z-index: 80;
-    position: relative;
-}
 .glass-card:hover {
     transform: translateY(-4px);
     box-shadow: 0 16px 50px rgba(0, 0, 0, 0.6), inset 0 0 20px rgba(255, 255, 255, 0.05);
     border-color: rgba(255, 255, 255, 0.1);
-}
-
-.drawer-card {
-    padding: 1.2rem 1.4rem;
-}
-.drawer-card h3 {
-    margin-bottom: 1rem;
 }
 
 .header-inner { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 1rem; text-align: center; margin-bottom: 0.5rem; }
@@ -194,7 +174,8 @@ body {
 .market-crash .neon-title span,
 .market-crash .balance-amount,
 .market-crash .balance-amount-usd,
-.market-crash .currency {
+.market-crash .currency,
+.market-crash .hamburger-btn {
     opacity: 0.25 !important;
     text-shadow: none !important;
     -webkit-text-stroke: 1px rgba(255, 255, 255, 0.4) !important;
@@ -210,98 +191,30 @@ body {
     transition: opacity 0.1s;
 }
 
-/* ミステリー残高テキスト（PUSHボタン中の★★★） */
-.mystery-text {
-    font-family: 'Orbitron', 'Space Grotesk', monospace !important;
-    font-weight: 900 !important;
-    letter-spacing: 0.25em !important;
-    background: linear-gradient(90deg, #ff00ff, #00ffff, #00ff00, #ffff00, #ff00ff);
-    background-size: 200% 100%;
-    -webkit-background-clip: text !important;
-    background-clip: text !important;
-    -webkit-text-fill-color: transparent !important;
-    -webkit-text-stroke: 1px rgba(255,255,255,0.5) !important;
-    /* 多重シャドウで「眩光」を表現 */
-    filter: drop-shadow(0 0 12px rgba(255, 0, 255, 0.4)) drop-shadow(0 0 20px rgba(0, 240, 255, 0.4)) !important;
-    animation: mystery-pulse 0.8s ease-in-out infinite alternate, rainbow-text-flow 2s linear infinite !important;
-}
-
-@keyframes rainbow-text-flow {
-    0% { background-position: 0% 0%; }
-    100% { background-position: 200% 0%; }
-}
-
-@keyframes mystery-pulse {
-    from { opacity: 0.8; transform: scale(0.97); }
-    to   { opacity: 1.0; transform: scale(1.03); }
-}
-
-/* Base Neon Pipe Style (Normal Mode) */
 .neon-txt-cyan {
     -webkit-text-stroke: 1.5px #00f0ff;
-    color: transparent;
-    text-shadow: 0 0 8px rgba(0, 240, 255, 0.4);
-    /* 演出終了時は15秒かけて極めてゆっくり戻る */
-    transition: text-shadow 15s cubic-bezier(0.2, 0, 0.3, 1), -webkit-text-stroke 15s cubic-bezier(0.2, 0, 0.3, 1);
+    text-shadow: 0 0 10px rgba(0, 240, 255, 0.4),
+                 0 0 25px rgba(0, 240, 255, 0.2);
 }
 
 .neon-txt-purple {
-    -webkit-text-stroke: 1.5px #ff00aa;
-    color: transparent;
-    text-shadow: 0 0 8px rgba(255, 0, 170, 0.4);
-    transition: text-shadow 15s cubic-bezier(0.2, 0, 0.3, 1), -webkit-text-stroke 15s cubic-bezier(0.2, 0, 0.3, 1);
+    -webkit-text-stroke: 1.5px #ff007f;
+    text-shadow: 0 0 10px rgba(255, 0, 127, 0.4),
+                 0 0 25px rgba(255, 0, 127, 0.2);
 }
 
-/* ギンギラ・ネオンタイトル - 超派手バージョン (Jackpot Mode Scope) */
-.market-jackpot .neon-txt-cyan {
-    -webkit-text-stroke: 2.5px #00f0ff;
-    text-shadow:
-        0 0 5px #fff,
-        0 0 15px #00f0ff,
-        0 0 30px #00f0ff,
-        0 0 60px #00f0ff,
-        0 0 100px rgba(0, 240, 255, 0.8);
-    animation: title-cyan-blaze 2s ease-in-out infinite alternate;
-    /* 演出開始時は0.8秒でパッと切り替える */
-    transition: text-shadow 0.8s ease-out, -webkit-text-stroke 0.8s ease-out;
+/* Flicker Patterns */
+.flicker-subtle { animation: flicker-subtle 8s infinite; }
+.flicker-bad { animation: flicker-bad 5s infinite; }
+
+@keyframes flicker-subtle {
+    0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% { opacity: 1; }
+    20%, 22%, 24%, 55% { opacity: 0.6; }
 }
 
-.market-jackpot .neon-txt-purple {
-    -webkit-text-stroke: 2.5px #ff00aa;
-    text-shadow:
-        0 0 5px #fff,
-        0 0 15px #ff00aa,
-        0 0 30px #ff00aa,
-        0 0 60px #ff00aa,
-        0 0 100px rgba(255, 0, 170, 0.8);
-    animation: title-pink-blaze 2s ease-in-out infinite alternate;
-    transition: text-shadow 0.8s ease-out, -webkit-text-stroke 0.8s ease-out;
-}
-
-@keyframes title-cyan-blaze {
-    0%   { text-shadow: 0 0 5px #fff, 0 0 10px #00f0ff, 0 0 25px #00f0ff, 0 0 50px rgba(0,240,255,0.8), 0 0 80px rgba(0,240,255,0.4); }
-    33%  { text-shadow: 0 0 5px #fff, 0 0 15px #00ffaa, 0 0 35px #00ffaa, 0 0 70px rgba(0,255,170,0.7); }
-    66%  { text-shadow: 0 0 5px #fff, 0 0 10px #00aaff, 0 0 25px #00aaff, 0 0 60px rgba(0,170,255,0.7); }
-    100% { text-shadow: 0 0 8px #fff, 0 0 20px #00f0ff, 0 0 45px #00f0ff, 0 0 100px rgba(0,240,255,1.0); }
-}
-@keyframes title-pink-blaze {
-    0%   { text-shadow: 0 0 5px #fff, 0 0 10px #ff00aa, 0 0 25px #ff00aa, 0 0 50px rgba(255,0,170,0.8), 0 0 80px rgba(255,0,170,0.4); }
-    33%  { text-shadow: 0 0 5px #fff, 0 0 15px #ff8800, 0 0 35px #ff8800, 0 0 70px rgba(255,136,0,0.7); }
-    66%  { text-shadow: 0 0 5px #fff, 0 0 10px #cc00ff, 0 0 25px #cc00ff, 0 0 60px rgba(204,0,255,0.7); }
-    100% { text-shadow: 0 0 8px #fff, 0 0 20px #ff007f, 0 0 45px #ff007f, 0 0 100px rgba(255,0,127,1.0); }
-}
-
-/* 点滅強化 */
-.flicker-subtle { animation: flicker-blaze 4s infinite; }
-.flicker-bad    { animation: flicker-blaze-hard 3s infinite; }
-
-@keyframes flicker-blaze {
-    0%, 18%, 22%, 60%, 64%, 100% { opacity: 1; }
-    20%, 62%                     { opacity: 0.05; }
-}
-@keyframes flicker-blaze-hard {
-    0%, 9%, 11%, 49%, 51%, 100% { opacity: 1; }
-    10%, 50%                    { opacity: 0; }
+@keyframes flicker-bad {
+    0%, 2%, 31%, 33%, 35%, 100% { opacity: 1; text-shadow: inherit; -webkit-text-stroke: 1.5px inherit; }
+    1%, 30%, 32%, 34%, 36%, 99% { opacity: 0.15; text-shadow: none; -webkit-text-stroke: 1.5px rgba(255,255,255,0.1); }
 }
 
 .header-title p { 
@@ -315,27 +228,24 @@ body {
     text-shadow: 0 0 8px rgba(255, 184, 0, 0.4);
 }
 
-/* --- Restored & Optimized Hamburger Button Styles --- */
-.fixed-hamburger { position: fixed; top: 1.5rem; right: 1.5rem; z-index: 11000; }
+.fixed-hamburger { position: fixed; top: 1.5rem; right: 1.5rem; z-index: 990; }
 .hamburger-btn { 
-    background: rgba(0, 240, 255, 0.05); 
-    border: 1.5px solid rgba(0, 240, 255, 0.4); 
+    background: rgba(0, 240, 255, 0.02); 
+    border: 1.5px solid rgba(0, 240, 255, 0.5); 
     color: #fff; 
     width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; 
     transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-    box-shadow: 0 0 15px rgba(0, 240, 255, 0.2), inset 0 0 10px rgba(0, 240, 255, 0.1);
+    box-shadow: 0 0 10px rgba(0, 240, 255, 0.2), inset 0 0 10px rgba(0, 240, 255, 0.1);
     backdrop-filter: blur(10px);
 }
 .hamburger-btn svg { 
-    width: 28px; height: 28px; 
+    width: 30px; height: 30px; 
     transition: transform 0.4s;
     filter: drop-shadow(0 0 8px rgba(0, 240, 255, 0.6));
-    stroke: #fff;
-    stroke-width: 2px;
-    fill: none;
+    -webkit-text-stroke: 1px #fff;
 }
 .hamburger-btn:hover { 
-    background: rgba(0, 240, 255, 0.15); 
+    background: rgba(0, 240, 255, 0.1); 
     border-color: #00f0ff; 
     box-shadow: 0 0 25px rgba(0, 240, 255, 0.4), 0 0 40px rgba(255, 0, 127, 0.2);
     transform: translateY(-8px) scale(1.1) rotate(5deg);
@@ -344,18 +254,10 @@ body {
     transform: scale(1.2);
     filter: drop-shadow(0 0 12px #00f0ff);
 }
-/* ------------------------------------------- */
 
 .exchange-rate-badge {
     background: rgba(255,255,255,0.02); border: 1px solid var(--card-border);
     padding: 0.6rem 1rem; border-radius: 12px; display: flex; align-items: center; gap: 0.6rem;
-    backdrop-filter: blur(10px);
-}
-.btc-rate-badge {
-    border-color: rgba(251, 191, 36, 0.3);
-}
-.btc-rate-badge .rate-value {
-    color: #fbbf24;
 }
 .rate-label { font-size: 0.75rem; color: var(--text-muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; }
 .rate-value { font-family: var(--font-mono); font-weight: 700; color: var(--accent-purple); font-size: 1.1rem; }
@@ -402,12 +304,10 @@ body {
     line-height: 1;
 }
 .balance-amount-usd { 
-    color: #fff;
-    -webkit-text-stroke: 0px transparent; /* Remove outline since it's solid */
-    text-shadow: 0 0 10px rgba(0, 240, 255, 0.6);
-    font-weight: 700; 
-    font-size: 1.4rem;
-    opacity: 1;
+    color: var(--text-muted); 
+    font-weight: 600; 
+    font-size: 1.2rem;
+    opacity: 0.7;
     font-family: var(--font-mono);
 }
 .currency { 
@@ -434,24 +334,7 @@ body {
 }
 .balance-usd .currency { font-size: 1.2rem; }
 
-.balance-difference { 
-    font-size: 1.1rem; 
-    font-family: var(--font-mono); 
-    font-weight: 600; 
-    display: inline-flex; 
-    align-items: center; 
-    justify-content: center;
-    gap: 0.5rem; 
-    margin-top: 1.2rem; 
-    padding: 0.6rem 1.4rem; 
-    border-radius: 30px; 
-    background: rgba(0,0,0,0.3); 
-    border: 1px solid rgba(255,255,255,0.05);
-    flex-wrap: wrap;
-    max-width: 90%;
-    position: relative; /* Fixes tooltip positioning */
-    z-index: 50; /* Ensures absolute children overlay main content */
-}
+.balance-difference { font-size: 1.1rem; font-family: var(--font-mono); font-weight: 600; display: inline-flex; align-items: center; gap: 0.5rem; margin-top: 1.5rem; padding: 0.6rem 1.8rem; border-radius: 30px; background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.05); }
 .diff-positive { color: var(--positive); box-shadow: 0 0 15px rgba(16, 185, 129, 0.05); }
 .diff-negative { color: var(--negative); box-shadow: 0 0 15px rgba(244, 63, 94, 0.05); }
 .diff-neutral { color: var(--text-muted); }
@@ -459,20 +342,7 @@ body {
 
 .main-content { display: flex; flex-direction: column; align-items: center; gap: 2rem; }
 .left-column { width: 100%; max-width: 1000px; }
-.card-header-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; }
-.card-header-row h3, .converter-card h3, .chart-card h3 { font-size: 1.2rem; font-weight: 600; margin-bottom: 0; color: #fff; letter-spacing: 0.02em; }
-.add-coin-btn {
-    background: rgba(0, 240, 255, 0.08);
-    border: 1px solid rgba(0, 240, 255, 0.4);
-    color: #00f0ff;
-    padding: 0.5rem 1rem;
-    border-radius: 10px;
-    font-weight: 700;
-    font-size: 0.85rem;
-    cursor: pointer;
-    transition: 0.2s;
-}
-.add-coin-btn:hover { background: rgba(0, 240, 255, 0.15); transform: translateY(-2px); box-shadow: 0 4px 15px rgba(0, 240, 255, 0.2); }
+.card-header-row h3, .converter-card h3, .chart-card h3 { font-size: 1.2rem; font-weight: 600; margin-bottom: 2rem; color: #fff; letter-spacing: 0.02em; }
 .table-container { overflow-x: visible; padding-bottom: 1rem; }
 table, thead, tbody, tr { width: 100%; display: block; }
 thead tr { border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 0.5rem; }
@@ -612,44 +482,39 @@ tr:last-child td { border-bottom: none; }
 }
 .drawer-close-btn { 
     position: absolute; 
-    bottom: 25px; 
-    left: 25px; 
-    width: 50px; 
-    height: 50px; 
-    background: rgba(8, 5, 18, 0.8);
-    backdrop-filter: blur(8px);
-    border: 2px solid #00f0ff;
+    bottom: 20px; 
+    left: 20px; 
+    width: 48px; 
+    height: 48px; 
+    background: var(--accent); 
+    border: none; 
     border-radius: 50%; 
-    color: #00f0ff; 
-    font-size: 1.4rem; 
-    font-weight: 300; 
+    color: #000; 
+    font-size: 1.2rem; 
+    font-weight: 700; 
     cursor: pointer; 
     transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1); 
     display: flex; 
     align-items: center; 
     justify-content: center; 
-    box-shadow: 0 0 15px rgba(0, 240, 255, 0.4), inset 0 0 10px rgba(0, 240, 255, 0.2); 
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4); 
     z-index: 1010;
 }
-.drawer-close-btn:hover {
-    box-shadow: 0 0 25px rgba(0, 240, 255, 0.7), inset 0 0 15px rgba(0, 240, 255, 0.4); 
-    transform: scale(1.05);
-    background: rgba(0, 240, 255, 0.1);
-}
 .drawer-close-btn:active { 
-    transform: scale(0.95); 
+    transform: scale(0.92); 
+    background: #fff; 
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4); 
 }
 .drawer-scroll-area { 
-    padding: 1.2rem; 
+    padding: 2rem; 
     display: flex; 
     flex-direction: column; 
-    gap: 1.5rem; 
+    gap: 2rem; 
     overflow-y: auto; 
     flex: 1; 
-    padding-bottom: 100px;
+    padding-bottom: 100px; /* ボタンと重ならないように余白を追加 */
 }
 .chart-container { height: 260px; display: flex; align-items: center; justify-content: center; margin-top: 1rem; }
-#portfolioChart { filter: drop-shadow(0 0 8px rgba(200, 255, 255, 0.2)); }
 .hidden-msg { display: none; color: var(--text-muted); font-weight: 500; }
 
 /* History List Styles */
@@ -699,47 +564,7 @@ tr:last-child td { border-bottom: none; }
 .child-item-loc { flex: 1.5; min-width: 150px; }
 .child-item-pnl { flex: 1; min-width: 120px; text-align: right; }
 
-.staking-badge { 
-    background: rgba(139, 92, 246, 0.15); 
-    color: #c4b5fd; 
-    font-size: 0.7rem; 
-    padding: 0.25rem 0.6rem; 
-    border-radius: 6px; 
-    border: 1px solid rgba(139, 92, 246, 0.3); 
-    margin-left: 0.5rem; 
-    font-weight: 600;
-    white-space: nowrap;
-}
-
-/* Modal Styles */
-.modal-overlay {
-    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-    background: rgba(0, 0, 0, 0.7); backdrop-filter: blur(15px);
-    z-index: 2000; display: none; align-items: center; justify-content: center;
-    padding: 1.5rem;
-}
-.modal-overlay.show { display: flex; }
-.modal-content {
-    max-width: 400px; width: 100%; padding: 2rem;
-    transform: scale(0.9); transition: transform 0.3s;
-}
-.modal-overlay.show .modal-content { transform: scale(1); }
-.modal-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1.5rem; }
-.modal-header h3 { margin: 0; }
-.modal-close { background: none; border: none; color: var(--text-muted); font-size: 1.2rem; cursor: pointer; }
-.input-group-alt { margin-bottom: 1.2rem; display: flex; flex-direction: column; gap: 0.5rem; }
-.input-group-alt label { font-size: 0.8rem; color: var(--text-muted); font-weight: 600; }
-.input-group-alt input {
-    background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 12px; padding: 0.8rem 1rem; color: #fff; font-family: var(--font-sans); outline: none; transition: 0.3s;
-}
-.input-group-alt input:focus { border-color: var(--accent); background: rgba(255, 255, 255, 0.06); }
-.input-group-alt small { font-size: 0.7rem; color: var(--text-muted); opacity: 0.7; }
-.submit-btn {
-    width: 100%; padding: 1rem; border-radius: 12px; border: none;
-    background: var(--accent); color: #000; font-weight: 700; cursor: pointer; transition: 0.2s;
-}
-.submit-btn:hover { transform: translateY(-2px); box-shadow: 0 4px 20px var(--accent-glow); opacity: 0.9; }
+.staking-badge { background: rgba(139, 92, 246, 0.15); color: #c4b5fd; font-size: 0.7rem; padding: 0.2rem 0.5rem; border-radius: 6px; border: 1px solid rgba(139, 92, 246, 0.3); margin-left: 0.5rem; font-weight: 600;}
 
 /* Wallet Edit Mode */
 .edit-wallet-btn { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); color: var(--text-main); font-family: var(--font-sans); padding: 0.4rem 0.8rem; border-radius: 8px; font-size: 0.85rem; cursor: pointer; transition: 0.2s; font-weight: 600; display: inline-flex; align-items: center; gap: 0.4rem;}
@@ -778,8 +603,8 @@ tr:last-child td { border-bottom: none; }
         gap: 1.2rem; 
     }
     .header-title h1 { 
-        font-size: 2.22rem; /* iPhone Mini等の幅に収まるようさらに調整 */
-        letter-spacing: 0.05em; 
+        font-size: 2.5rem; 
+        letter-spacing: 0.08em; 
         padding: 0;
         line-height: 1.05; 
         -webkit-text-stroke: none; 
@@ -791,10 +616,21 @@ tr:last-child td { border-bottom: none; }
         display: flex; 
         justify-content: center; 
         width: 100%; 
-        gap: 0.15rem; /* 隙間を詰める */
+        gap: 0.2rem;
     }
+    .neon-txt-cyan, .neon-txt-purple {
+        display: inline-block;
+    }
+    .neon-txt-cyan { -webkit-text-stroke: 1px #00f0ff; }
+    .neon-txt-purple { -webkit-text-stroke: 1px #ff007f; }
     
-    /* Total Balance Card Stability - Consolidated */
+    /* Total Balance Card Stability */
+    .total-balance-card { 
+        padding: 2.5rem 1rem 1.5rem 1rem;
+        min-height: auto; 
+        overflow: visible;
+    }
+    /* Total Balance Card Stability - Realignment for Symmetry */
     .total-balance-card { 
         padding: 2.5rem 1rem 1.5rem 1rem;
         min-height: auto; 
@@ -802,8 +638,6 @@ tr:last-child td { border-bottom: none; }
         display: flex;
         flex-direction: column;
         align-items: center;
-        width: 100%;
-        max-width: 100%;
     }
     .balance-header {
         position: relative;
@@ -846,7 +680,7 @@ tr:last-child td { border-bottom: none; }
         text-shadow: none; 
     }
     .balance-amount { 
-        font-size: 2.3rem; /* Slightly smaller for safer fit */
+        font-size: 2.6rem; 
         -webkit-text-stroke: 1.2px #fff; 
         line-height: 1;
         margin: 0 !important;
@@ -866,10 +700,9 @@ tr:last-child td { border-bottom: none; }
         gap: 0.4rem; 
         justify-content: center;
         align-items: baseline;
-        opacity: 1; /* Made fully visible per request */
-        text-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+        opacity: 0.8;
     }
-    .balance-amount-usd { font-size: 1.3rem; font-weight: 600; }
+    .balance-amount-usd { font-size: 1.15rem; }
     
     .table-container { margin: 0; padding: 0; overflow-x: visible; }
     thead { display: none; }
@@ -880,21 +713,10 @@ tr:last-child td { border-bottom: none; }
         flex-direction: column;
         gap: 0.8rem;
         background: rgba(255,255,255,0.02);
-        border: 1px solid rgba(255,255,255,0.05); /* Default */
+        border: 1px solid rgba(255,255,255,0.05);
         border-radius: 20px;
         padding: 1.5rem;
         margin-bottom: 1.5rem;
-        transition: border 0.3s ease, box-shadow 0.3s ease;
-    }
-    
-    /* Dynamic Borders */
-    tr.border-positive { 
-        border: 1px solid rgba(16, 185, 129, 0.4) !important; 
-        box-shadow: 0 0 20px rgba(16, 185, 129, 0.15) !important; 
-    }
-    tr.border-negative { 
-        border: 1px solid rgba(244, 63, 94, 0.4) !important; 
-        box-shadow: 0 0 20px rgba(244, 63, 94, 0.15) !important; 
     }
 
 /* History Section in Child Rows */
@@ -938,26 +760,6 @@ tr:last-child td { border-bottom: none; }
     box-shadow: 0 0 20px rgba(129, 230, 217, 0.3);
     transform: translateY(-2px);
 }
-
-    /* Optimize mobile nested layouts to be full width */
-    .child-wrapper-row {
-        padding: 0 !important;
-        margin: 0 !important;
-        background: transparent !important;
-        border: none !important;
-    }
-    .child-container {
-        margin-left: 0 !important;
-        padding: 0 !important;
-        border-left: none !important;
-    }
-    .child-container.open {
-        padding: 0.5rem 0 1rem 0 !important;
-    }
-    .child-item {
-        padding: 1rem 0.8rem !important;
-        gap: 0.8rem !important;
-    }
 
 .hist-form {
     background: rgba(0, 0, 0, 0.25);
@@ -1056,579 +858,4 @@ tr:last-child td { border-bottom: none; }
     .symbol-name { font-size: 1.4rem; gap: 1rem; }
     .symbol-icon { width: 48px; height: 48px; font-size: 1.2rem; }
     .status-badge { margin: 0; margin-left: auto; }
-}
-
-/* Delete Asset Button */
-.delete-asset-btn {
-    background: none; border: none; color: #ff5a79; font-size: 0.85rem; cursor: pointer; padding: 0.3rem; opacity: 0.4; transition: 0.2s; margin-left: auto; line-height: 1; border-radius: 4px;
-}
-.delete-asset-btn:hover { opacity: 1; background: rgba(255, 90, 121, 0.1); transform: scale(1.1); }
-
-/* BTC Header Layout */
-.exchange-rates {
-    display: flex;
-    gap: 0.8rem;
-    justify-content: center;
-    align-items: center;
-    flex-wrap: wrap;
-    margin-top: 0.5rem;
-}
-
-/* Fix for holding info overlap on mobile */
-@media (max-width: 768px) {
-    .holding-info-container {
-        width: 100%;
-        padding-top: 0.8rem;
-        margin-top: 0.5rem;
-        border-top: 1px solid rgba(255,255,255,0.05);
-    }
-}
-
-/* Daily Breakdown Tooltip */
-.breakdown-tooltip {
-    position: absolute;
-    top: calc(100% + 15px);
-    left: 50%;
-    transform: translateX(-50%);
-    width: 280px;
-    padding: 1.2rem !important;
-    z-index: 1000;
-    box-shadow: 0 10px 40px rgba(0,0,0,0.8);
-    background: rgba(4, 8, 18, 0.98) !important;
-    border: 1px solid rgba(255,255,255,0.1);
-    display: none;
-    flex-direction: column;
-}
-.breakdown-tooltip::before {
-    content: ""; position: absolute; top: -10px; left: 50%; transform: translateX(-50%);
-    border-left: 10px solid transparent; border-right: 10px solid transparent; border-bottom: 10px solid rgba(255,255,255,0.1);
-}
-.breakdown-tooltip.show { display: flex; }
-.breakdown-header {
-    display: flex; justify-content: space-between; align-items: center; font-size: 0.75rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; margin-bottom: 0.8rem; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 0.5rem; letter-spacing: 0.05em;
-}
-.breakdown-list { display: flex; flex-direction: column; gap: 0.6rem; }
-.breakdown-asset { display: flex; justify-content: space-between; align-items: center; font-size: 0.95rem; }
-.breakdown-asset-name { font-weight: 600; color: #fff; }
-.breakdown-asset-val { font-family: var(--font-mono); color: #fb7185; font-weight: 700; }
-@media (max-width: 768px) {
-    .breakdown-tooltip { width: calc(100% - 20px); left: 10px; transform: none; border-radius: 20px; }
-}
-
-
-/* Cyber Test Button */
-.cyber-btn {
-    background: rgba(8, 5, 18, 0.7);
-    backdrop-filter: blur(10px);
-    border: 1px solid #00f0ff;
-    border-radius: 12px;
-    color: #00f0ff;
-    font-family: var(--font-mono);
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    box-shadow: 0 0 10px rgba(0, 240, 255, 0.3), inset 0 0 5px rgba(0, 240, 255, 0.1);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-shadow: 0 0 5px rgba(0, 240, 255, 0.5);
-    user-select: none;
-}
-.cyber-btn:hover {
-    box-shadow: 0 0 20px rgba(0, 240, 255, 0.6), inset 0 0 10px rgba(0, 240, 255, 0.3);
-    background: rgba(0, 240, 255, 0.1);
-    transform: translateY(-2px);
-}
-.cyber-btn:active {
-    transform: translateY(0);
-    box-shadow: 0 0 5px rgba(0, 240, 255, 0.8);
-}
-/* Sound Control Panel in Drawer */
-.sound-setting-list {
-    display: flex;
-    flex-direction: column;
-    gap: 1.2rem;
-}
-.sound-setting-item {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding-bottom: 1rem;
-    border-bottom: 1px solid rgba(255,255,255,0.05);
-}
-.sound-setting-item:last-child {
-    border-bottom: none;
-}
-.master-setting {
-    background: rgba(0, 240, 255, 0.03);
-    border: 1px solid rgba(0, 240, 255, 0.1);
-    margin: -1rem; /* Full width inside card */
-    margin-bottom: 1rem;
-    padding: 1.2rem;
-    border-radius: 12px 12px 0 0;
-}
-.setting-separator {
-    height: 1px;
-    background: linear-gradient(to right, transparent, rgba(255,255,255,0.1), transparent);
-    margin: 1rem 0;
-}
-.sound-setting-controls {
-    display: flex;
-    align-items: center;
-    gap: 1.2rem;
-}
-
-/* 3-Step Volume Selector (Integrated Unit) */
-.vol-selector {
-    display: flex;
-    align-items: flex-end;
-    gap: 5px;
-    cursor: pointer;
-    padding: 12px 10px; /* Wider hit area */
-    border-radius: 10px;
-    transition: all 0.2s ease;
-    user-select: none;
-    -webkit-tap-highlight-color: transparent;
-    background: rgba(255, 255, 255, 0.03); /* Subtle tray background */
-    border: 1px solid rgba(255, 255, 255, 0.05);
-    min-width: 50px;
-    justify-content: center;
-}
-.vol-selector:hover {
-    background: rgba(255,255,255,0.08);
-    border-color: rgba(255,255,255,0.1);
-}
-.vol-selector:active {
-    transform: scale(0.95); /* Direct feedback on press */
-}
-.vol-selector.updating {
-    background: rgba(0, 240, 255, 0.1);
-    border-color: rgba(0, 240, 255, 0.3);
-}
-.vol-bar {
-    width: 8px; /* Thicker bars */
-    background: rgba(255,255,255,0.1);
-    border-radius: 2px;
-    transition: all 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-    pointer-events: none;
-}
-.vol-bar[data-level="1"] { height: 8px; }
-.vol-bar[data-level="2"] { height: 14px; }
-.vol-bar[data-level="3"] { height: 22px; }
-
-/* Active States for Bars */
-.vol-selector[data-active="1"] .vol-bar[data-level="1"],
-.vol-selector[data-active="2"] .vol-bar[data-level="1"],
-.vol-selector[data-active="2"] .vol-bar[data-level="2"],
-.vol-selector[data-active="3"] .vol-bar[data-level="1"],
-.vol-selector[data-active="3"] .vol-bar[data-level="2"],
-.vol-selector[data-active="3"] .vol-bar[data-level="3"] {
-    background: #00f0ff;
-    box-shadow: 0 0 15px rgba(0, 240, 255, 0.8), 0 0 5px rgba(0, 240, 255, 0.4);
-}
-.sound-setting-info {
-    display: flex;
-    flex-direction: column;
-    gap: 0.2rem;
-}
-.setting-title {
-    font-size: 0.95rem;
-    font-weight: 700;
-    color: #fff;
-}
-.setting-desc {
-    font-size: 0.75rem;
-    color: var(--text-muted);
-}
-
-/* Cyber Switch Toggle */
-.cyber-switch {
-    position: relative;
-    display: inline-block;
-    width: 44px;
-    height: 24px;
-    flex-shrink: 0;
-}
-.cyber-switch input {
-    opacity: 0;
-    width: 0;
-    height: 0;
-}
-.switch-slider {
-    position: absolute;
-    cursor: pointer;
-    top: 0; left: 0; right: 0; bottom: 0;
-    background-color: rgba(255,255,255,0.05);
-    border: 1px solid rgba(255,255,255,0.2);
-    transition: .4s;
-    border-radius: 20px;
-}
-.switch-slider:before {
-    position: absolute;
-    content: "";
-    height: 16px;
-    width: 16px;
-    left: 3px;
-    bottom: 3px;
-    background-color: var(--text-muted);
-    transition: .4s;
-    border-radius: 50%;
-    box-shadow: 0 0 5px rgba(0,0,0,0.5);
-}
-.cyber-switch input:checked + .switch-slider {
-    background-color: rgba(0, 240, 255, 0.1);
-    border-color: #00f0ff;
-}
-.cyber-switch input:checked + .switch-slider:before {
-    transform: translateX(20px);
-    background-color: #00f0ff;
-    box-shadow: 0 0 10px rgba(0, 240, 255, 0.8);
-}
-.cyber-switch input:focus + .switch-slider {
-    box-shadow: 0 0 1px #00f0ff;
-}
-
-/* ==========================================================================
-   SPACE NEON JACKPOT (Neo-Futuristic Style)
-   ========================================================================== */
-
-/* 賞やかなダッシュボード - JACKPOT激アツモード */
-#jackpotGlobalOverlay {
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: 50; /* 背景より上で、コンテンツより下の絶妙な位置 */
-    opacity: 0;
-    background:
-        radial-gradient(ellipse at 10% 10%, rgba(255,0,127,0.3) 0%, transparent 50%),
-        radial-gradient(ellipse at 90% 90%, rgba(0,240,255,0.3) 0%, transparent 50%),
-        radial-gradient(ellipse at 90% 10%, rgba(247,214,77,0.2) 0%, transparent 45%),
-        radial-gradient(ellipse at 10% 90%, rgba(180,0,255,0.2) 0%, transparent 45%);
-    transition: opacity 21s cubic-bezier(0.25, 0.1, 0.25, 1);
-    mix-blend-mode: screen; 
-}
-
-.market-jackpot #jackpotGlobalOverlay {
-    opacity: 1;
-    transition: opacity 2s ease-out;
-    animation: jackpot-aura-spin 10s linear infinite;
-}
-
-@keyframes jackpot-aura-spin {
-    0%   { filter: hue-rotate(0deg) brightness(1); }
-    50%  { filter: hue-rotate(45deg) brightness(1.2); }
-    100% { filter: hue-rotate(0deg) brightness(1); }
-}
-
-/* 2. カードのジャックポットボーダー & 内部キャンバス */
-.market-jackpot .total-balance-card {
-    position: relative;
-    z-index: 10;
-    overflow: hidden;
-    background: linear-gradient(rgba(10, 15, 30, 0.98), rgba(10, 15, 30, 0.98)) padding-box,
-                conic-gradient(#ff007f, #00f0ff, #00ff88, #f7d64d, #ff007f) border-box !important;
-    border: 3px solid transparent !important;
-    border-radius: 12px;
-    box-shadow: 0 0 30px rgba(0, 240, 255, 0.4), 0 0 60px rgba(255, 0, 127, 0.2);
-    animation: rotate-rainbow-bg 4s linear infinite, jackpot-card-pulse 0.8s ease-in-out infinite alternate;
-}
-
-.card-jackpot-canvas {
-    position: absolute;
-    top: 50%; left: 50%;
-    transform: translate(-50%, -50%);
-    width: 150%; height: 150%; /* 少し大きめに配置して奥ゆきを出す */
-    z-index: -1;
-    pointer-events: none;
-    opacity: 0;
-    transition: opacity 1s;
-}
-
-.market-jackpot .card-jackpot-canvas {
-    opacity: 1;
-}
-
-.market-jackpot .total-balance-card {
-    position: relative;
-    z-index: 10;
-    overflow: hidden;
-    /* 2枚重ねのグラデーションで角の隅々まで虹色を表現 */
-    background: 
-        linear-gradient(rgba(10, 15, 30, 0.98), rgba(10, 15, 30, 0.98)) padding-box,
-        conic-gradient(#ff007f, #00f0ff, #00ff88, #f7d64d, #ff007f) border-box !important;
-    border: 3px solid transparent !important;
-    border-radius: 12px;
-    box-shadow:
-        0 0 30px rgba(0, 240, 255, 0.4),
-        0 0 60px rgba(255, 0, 127, 0.2);
-    animation: rotate-rainbow-bg 4s linear infinite, jackpot-card-pulse 0.8s ease-in-out infinite alternate;
-}
-
-@keyframes rotate-rainbow-bg {
-    /* conic-gradientを直接回転させることはできないため、背景を少し工夫 */
-    /* 代替案としてhue-rotateを使用 */
-    from { filter: hue-rotate(0deg); }
-    to { filter: hue-rotate(360deg); }
-}
-
-/* 以前の擬似要素方式は削除 (角の問題の原因) */
-.market-jackpot .total-balance-card::before,
-.market-jackpot .total-balance-card::after {
-    display: none;
-}
-
-@keyframes jackpot-card-pulse {
-    from { box-shadow: 0 0 20px rgba(247,214,77,0.5), 0 0 50px rgba(247,214,77,0.2), inset 0 0 20px rgba(247,214,77,0.1); border-color: #f7d64d; }
-    to   { box-shadow: 0 0 35px rgba(0,240,255,0.5), 0 0 70px rgba(0,240,255,0.2), inset 0 0 20px rgba(0,240,255,0.1); border-color: #00f0ff; }
-}
-
-/* JACKPOT時の数字 -> ギラギラ虹色に変更 */
-.market-jackpot .balance-amount,
-.market-jackpot .balance-amount-usd,
-.market-jackpot .currency {
-    background: linear-gradient(90deg, #ff00ff, #00ffff, #00ff00, #ffff00, #ff00ff);
-    background-size: 200% 100%;
-    -webkit-background-clip: text !important;
-    background-clip: text !important;
-    -webkit-text-fill-color: transparent !important;
-    color: transparent !important;
-    filter: drop-shadow(0 0 15px rgba(255, 255, 255, 0.5));
-    animation: rainbow-text-flow 2s linear infinite, jackpot-amount-dance 0.3s ease-in-out infinite alternate !important;
-    font-weight: 800;
-}
-
-@keyframes jackpot-amount-dance {
-    0% { transform: scale(1) rotate(-1deg); }
-    100% { transform: scale(1.1) rotate(1deg); }
-}
-
-
-
-/* セレブレーション中の旧全画面オーバーレイは非表示（カード内に移行） */
-.market-jackpot .jackpot-overlay {
-    display: none !important;
-}
-
-/* Space Neon Orb Button (No Text) */
-.jackpot-push-container {
-    position: fixed;
-    /* iPhone Safariのビューポート計算ズレを回避するため、全画面カバー方式に戻す */
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
-    height: 100dvh; /* 動的ビューポート対応 */
-    z-index: 10000;
-    pointer-events: none;
-    visibility: hidden; /* デフォルトで非表示 */
-    opacity: 0;
-    transition: opacity 0.5s ease;
-}
-.jackpot-push-container.show {
-    visibility: visible;
-    opacity: 1;
-    pointer-events: auto;
-}
-
-/* ドロワー（メニュー）が開いている間はPUSHボタンを隠す */
-body.drawer-open .jackpot-push-container {
-    display: none !important;
-}
-
-.neon-orb-aura {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%); /* 画面中央に配置 */
-    width: 250px; height: 250px;
-    background: radial-gradient(circle, rgba(0, 240, 255, 0.2) 0%, transparent 70%);
-    border-radius: 50%;
-    animation: orb-breathe 2s infinite ease-in-out;
-}
-
-.space-neon-btn {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%); /* コンテナにかかわらず、画面中央に絶対配置 */
-    width: 120px;
-    height: 120px;
-    background: transparent;
-    border: none;
-    cursor: pointer;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    outline: none;
-}
-
-.btn-inner-ring {
-    position: absolute;
-    width: 100%; height: 100%;
-    border: 2px solid #00f0ff;
-    border-radius: 50%;
-    box-shadow: 0 0 15px #00f0ff, inset 0 0 15px #00f0ff;
-    animation: ring-spin 4s linear infinite;
-}
-.btn-inner-ring::before {
-    content: "★";
-    position: absolute;
-    top: 0; left: 50%; 
-    transform: translate(-50%, -50%); /* 正確に円の線上に配置 */
-    color: #fff;
-    font-size: 1.1rem;
-    line-height: 1;
-    z-index: 10;
-    text-shadow: 
-        0 0 10px #fff,
-        0 0 20px #ff00ff,
-        0 0 40px #00ffff,
-        0 0 80px rgba(255, 0, 255, 0.6);
-    animation: star-glow-rainbow 2s linear infinite;
-    filter: brightness(1.5);
-}
-
-@keyframes star-glow-rainbow {
-    0%   { color: #fff; text-shadow: 0 0 20px #00ffff, 0 0 40px #00ffff; transform: translate(-50%, -50%) scale(1); }
-    25%  { color: #ff00ff; text-shadow: 0 0 25px #ff00ff, 0 0 50px #ff00ff; transform: translate(-50%, -50%) scale(1.4); }
-    50%  { color: #00ff00; text-shadow: 0 0 25px #00ff00, 0 0 50px #00ff00; transform: translate(-50%, -50%) scale(1); }
-    75%  { color: #ffff00; text-shadow: 0 0 25px #ffff00, 0 0 50px #ffff00; transform: translate(-50%, -50%) scale(1.4); }
-    100% { color: #fff; text-shadow: 0 0 20px #00ffff, 0 0 40px #00ffff; transform: translate(-50%, -50%) scale(1); }
-}
-
-.btn-core {
-    width: 60px; height: 60px;
-    background: radial-gradient(circle, #50f8ff 0%, #00f0ff 60%, #0080a0 100%);
-    border-radius: 50%;
-    box-shadow: 0 0 30px #00f0ff, 0 0 60px rgba(0, 240, 255, 0.4);
-    transition: 0.3s;
-    animation: core-pulse 1s infinite alternate;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-.push-label {
-    color: #fff;
-    font-size: 0.85rem;
-    font-weight: 900;
-    font-family: 'Space Grotesk', sans-serif;
-    letter-spacing: 0.1em;
-    text-shadow: 0 0 8px rgba(0,0,0,0.8);
-    pointer-events: none;
-    user-select: none;
-}
-.space-neon-btn:active .btn-core {
-    transform: scale(0.8);
-    filter: brightness(1.5);
-}
-
-@keyframes orb-breathe {
-    0%, 100% { transform: scale(1); opacity: 0.5; }
-    50% { transform: scale(1.3); opacity: 0.8; }
-}
-@keyframes ring-spin {
-    to { transform: rotate(360deg); }
-}
-@keyframes core-pulse {
-    from { transform: scale(1); box-shadow: 0 0 30px #00f0ff; }
-    to { transform: scale(1.1); box-shadow: 0 0 50px #00f0ff, 0 0 80px rgba(0, 240, 255, 0.6); }
-}
-
-/* Dazzling High-Impact Numbers - Mobile Responsive */
-.jackpot-dazzle-amount {
-    font-size: clamp(2.8rem, 10vw, 6rem);
-    font-weight: 800;
-    color: #fff;
-    font-family: 'Space Grotesk', sans-serif;
-    letter-spacing: -1px;
-    text-shadow: 0 0 20px #fff, 0 0 40px #f7d64d, 0 0 80px #f7d64d;
-    animation: dazzle-pop 0.6s cubic-bezier(0.19, 1, 0.22, 1) forwards,
-               gold-vibrate 0.08s 0.7s infinite;
-    opacity: 0;
-    line-height: 1.1;
-    padding: 0 16px;
-    width: 100%;
-    text-align: center;
-    box-sizing: border-box;
-    word-break: break-all;
-}
-.jackpot-dazzle-percent {
-    font-size: clamp(2rem, 7vw, 3.5rem);
-    font-weight: 700;
-    color: #00f0ff;
-    font-family: 'Outfit', sans-serif;
-    text-shadow: 0 0 15px #00f0ff, 0 0 30px rgba(0, 240, 255, 0.5);
-    animation: dazzle-pop 0.6s 0.2s cubic-bezier(0.19, 1, 0.22, 1) forwards;
-    opacity: 0;
-    margin-top: 10px;
-}
-
-@keyframes dazzle-pop {
-    0% { transform: scale(0.5) translateY(50px); opacity: 0; filter: blur(20px) brightness(5); }
-    100% { transform: scale(1) translateY(0); opacity: 1; filter: blur(0) brightness(1.2); }
-}
-@keyframes gold-vibrate {
-    0%   { transform: translate(0, 0) scale(1.02); }
-    20%  { transform: translate(-4px, 2px) scale(1.01); }
-    40%  { transform: translate(4px, -3px) scale(1.03); }
-    60%  { transform: translate(-3px, 3px) scale(1.02); }
-    80%  { transform: translate(3px, -2px) scale(1.01); }
-    100% { transform: translate(0, 0) scale(1.02); }
-}
-
-/* Jackpot Overlay Base - Deep Space Cosmic */
-.jackpot-overlay {
-    position: fixed;
-    top: 0; left: 0; width: 100%; height: 100%;
-    background:
-        radial-gradient(ellipse at 20% 20%, rgba(100, 0, 200, 0.25) 0%, transparent 50%),
-        radial-gradient(ellipse at 80% 80%, rgba(0, 80, 180, 0.25) 0%, transparent 50%),
-        radial-gradient(ellipse at 50% 50%, rgba(0, 240, 255, 0.05) 0%, transparent 70%),
-        radial-gradient(ellipse at center, #060418 0%, #000308 60%, #000 100%);
-    z-index: 9999;
-    display: none;
-    opacity: 0;
-    transition: opacity 1s;
-    overflow: hidden;
-}
-.jackpot-overlay.active {
-    display: flex;
-    opacity: 1;
-    align-items: center;
-    justify-content: center;
-}
-.jackpot-content {
-    position: relative;
-    z-index: 10;
-    text-align: center;
-    width: 100%;
-    padding: 0 16px;
-    box-sizing: border-box;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-}
-
-/* Searchlights */
-.jackpot-rays {
-    position: absolute;
-    top: 50%; left: 50%;
-    width: 250vw; height: 250vw;
-    background: conic-gradient(from 0deg, 
-        transparent 0deg, rgba(247, 214, 77, 0.05) 15deg, transparent 30deg,
-        transparent 150deg, rgba(0, 240, 255, 0.05) 165deg, transparent 180deg);
-    transform: translate(-50%, -50%);
-    animation: ray-rotate 15s linear infinite;
-    pointer-events: none;
-    z-index: -1;
-}
-@keyframes ray-rotate {
-    to { transform: translate(-50%, -50%) rotate(360deg); }
-}
-
-#jackpotCanvas {
-    position: absolute;
-    top: 0; left: 0;
-    width: 100%; height: 100%;
-    z-index: 0;
 }
