@@ -1,0 +1,23 @@
+<svg width="180" height="180" viewBox="0 0 180 180" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="grad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" style="stop-color:#0a1128;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#010204;stop-opacity:1" />
+    </radialGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="3.5" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <rect width="180" height="180" rx="40" fill="url(#grad)"/>
+  <g filter="url(#glow)">
+    <path d="M90 40 L115 100 L115 130 L90 120 L65 130 L65 100 Z" fill="none" stroke="#00f0ff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M75 130 L65 145 L80 140 Z" fill="#ff007f" opacity="0.8"/>
+    <path d="M105 130 L115 145 L100 140 Z" fill="#ff007f" opacity="0.8"/>
+    <path d="M90 125 L95 150 L85 150 Z" fill="#00f0ff" opacity="0.9"/>
+    <circle cx="90" cy="80" r="10" stroke="#00f0ff" stroke-width="2" fill="none"/>
+  </g>
+</svg>

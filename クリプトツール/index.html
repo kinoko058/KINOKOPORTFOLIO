@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crypto Portfolio Dashboard</title>
+    <!-- モダン・やさしいフォント -->
+    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Outfit:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;700&family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=1.3">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+</head>
+<body>
+    <div class="space-bg">
+        <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" style="opacity: 0.8;">
+            <g class="stars-layer">
+                <circle cx="10%" cy="20%" r="1" fill="#fff" class="twinkle1"/>
+                <circle cx="30%" cy="15%" r="0.8" fill="#fff" class="twinkle2"/>
+                <circle cx="50%" cy="10%" r="1.2" fill="#fff" class="twinkle3"/>
+                <circle cx="70%" cy="30%" r="0.7" fill="#fff" class="twinkle1"/>
+                <circle cx="90%" cy="25%" r="0.9" fill="#fff" class="twinkle4"/>
+                <circle cx="15%" cy="80%" r="1.1" fill="#fff" class="twinkle2"/>
+                <circle cx="40%" cy="85%" r="0.7" fill="#fff" class="twinkle3"/>
+                <circle cx="65%" cy="90%" r="1" fill="#fff" class="twinkle1"/>
+                <circle cx="85%" cy="75%" r="0.8" fill="#fff" class="twinkle4"/>
+                <circle cx="25%" cy="50%" r="0.5" fill="#fff" class="twinkle2"/>
+            </g>
+        </svg>
+    </div>
+    
+    <!-- 右上固定ハンバーガーメニュー -->
+    <button id="hamburgerBtn" class="hamburger-btn fixed-hamburger" aria-label="Open Analytics">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <!-- Rocket Shape -->
+            <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z" />
+            <path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z" />
+            <path d="M9 12H4s.55-3.03 2-5c1.62-2.2 5-3 5-3" />
+            <path d="M12 15v5s3.03-.55 5-2c2.2-1.62 3-5 3-5" />
+        </svg>
+    </button>
+
+    <div class="app-container">
+        <header>
+            <div class="header-inner">
+                <div class="header-title">
+                    <h1 id="mainTitle" class="neon-title">
+                        <span class="word-group">
+                            <span class="neon-txt-cyan">K</span><span class="neon-txt-cyan">I</span><span class="neon-txt-cyan flicker-subtle">N</span><span class="neon-txt-cyan">O</span><span class="neon-txt-cyan">K</span><span class="neon-txt-cyan">O</span>
+                        </span>
+                        <span class="word-group">
+                            <span class="neon-txt-purple">P</span><span class="neon-txt-purple">O</span><span class="neon-txt-purple">R</span><span class="neon-txt-purple flicker-bad">T</span><span class="neon-txt-purple">F</span><span class="neon-txt-purple">O</span><span class="neon-txt-purple">L</span><span class="neon-txt-purple flicker-subtle">I</span><span class="neon-txt-purple">O</span>
+                        </span>
+                    </h1>
+                    <p>Track your digital assets</p>
+                </div>
+                <!-- 中央寄せの為替レート -->
+                <div class="exchange-rate-badge">
+                    <span class="rate-label">USD/JPY</span>
+                    <span id="usdJpyRate" class="rate-value">150.00</span>
+                </div>
+            </div>
+        </header>
+
+        <section class="summary-section">
+            <div class="glass-card total-balance-card">
+                <div class="balance-header">
+                    <h2>Total Balance</h2>
+                    <button id="toggleBalanceBtn" class="icon-btn" aria-label="Toggle Visibility"></button>
+                </div>
+                
+                <div class="balance-wrapper">
+                    <span class="currency JPY-currency">¥</span>
+                    <span id="totalBalance" class="balance-amount">0</span>
+                </div>
+                <div class="balance-usd">
+                    <span class="currency USD-currency">$</span>
+                    <span id="totalBalanceUsd" class="balance-amount-usd">0.00</span>
+                </div>
+                <!-- Grand Total P/L -->
+                <div id="grandTotalPnl" class="balance-difference hidden" style="margin-top: 0.5rem; background: rgba(255,255,255,0.05);">
+                    <span class="pnl-label" style="font-size: 0.8rem; opacity: 0.8; margin-right: 0.5rem;">Total P/L: </span>
+                    <span id="totalPnlAmount">--</span>
+                </div>
+                <div id="balanceDifference" class="balance-difference hidden">
+                    <span id="diffAmount">--</span>
+                    <span id="diffPercentage" class="diff-percentage">(--%)</span>
+                </div>
+                <div id="loadingIndicator" class="loading">Loading universe...</div>
+            </div>
+        </section>
+
+        <section class="main-content">
+            <div class="left-column">
+                <div class="glass-card asset-list-card">
+                    <div class="card-header-row">
+                        <h3>Assets</h3>
+                    </div>
+                    <div class="table-container">
+                        <table id="assetTable">
+                            <thead>
+                                <tr>
+                                    <th>銘柄情報</th>
+                                    <th>価格</th>
+                                    <th>保有情報</th>
+                                    <th>割合</th>
+                                </tr>
+                            </thead>
+                            <tbody id="assetTableBody">
+                                <!-- JSで動的に追加されます -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="glass-card converter-card">
+                    <h3>Currency Converter</h3>
+                    <div class="converter-inputs">
+                        <div class="input-group">
+                            <label>JPY (¥)</label>
+                            <input type="number" id="convJpy" class="input-elegant" placeholder="0">
+                        </div>
+                        <div class="swap-icon">⇄</div>
+                        <div class="input-group">
+                            <label>USD ($)</label>
+                            <input type="number" id="convUsd" class="input-elegant" placeholder="0.00">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- 引き出し（Drawer）: アナリティクス用 -->
+    <div id="chartDrawer" class="drawer-overlay">
+        <div class="drawer-content">
+            <div class="drawer-header">
+                <h2>Space Analytics</h2>
+            </div>
+
+            <div class="drawer-scroll-area">
+                <div class="glass-card chart-card">
+                    <h3>Total Asset History</h3>
+                    <div class="chart-container" style="position: relative;">
+                        <div id="noHistoryDataMessage" class="hidden-msg">No history data</div>
+                        <canvas id="historyChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="glass-card chart-card history-card">
+                    <h3>Asset Change History</h3>
+                    <div id="assetChangeHistoryList" class="history-list">
+                        <!-- JSで動的に追加されます -->
+                    </div>
+                </div>
+
+                <div class="glass-card chart-card risk-card">
+                    <h3>Risk Analysis</h3>
+                    <div id="riskAnalysisContainer" class="risk-container">
+                        <!-- JSで動的に追加されます -->
+                    </div>
+                </div>
+
+                <div class="glass-card drawer-card" style="margin-bottom: 1.5rem;">
+                    <div class="drawer-header-row">
+                        <h3>Wallet Distribution</h3>
+                        <button class="edit-wallet-btn" id="toggleWalletEditBtn">✏️ Edit</button>
+                    </div>
+                    <div id="walletDistributionContainer" style="display: flex; flex-direction: column; gap: 0.6rem;">
+                    </div>
+                </div>
+
+                <div class="glass-card drawer-card" style="margin-bottom: 1.5rem;">
+                    <h3>Market Price Trend (7D)</h3>
+                    <div id="drawerChartsContainer" style="display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1rem;">
+                    </div>
+                </div>
+
+                <div class="glass-card chart-card">
+                    <h3>Asset Distribution</h3>
+                    <div class="chart-container" style="position: relative;">
+                        <div id="noDataMessage" class="hidden-msg">No data available</div>
+                        <canvas id="portfolioChart"></canvas>
+                    </div>
+                </div>
+            </div>
+            <button id="closeDrawerBtn" class="drawer-close-btn" aria-label="Close">✕</button>
+        </div>
+    </div>
+
+    <!-- Chart.jsの読み込み -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js?v=1.3"></script>
+</body>
+</html>

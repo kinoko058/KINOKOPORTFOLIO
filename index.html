@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crypto Portfolio Dashboard</title>
+    <!-- モダン・やさしいフォント -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Orbitron:wght@700;900&family=Outfit:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;700&family=Zen+Maru+Gothic:wght@400;500;700&display=swap"
+        rel="stylesheet">
+    <!-- iPhone Home Screen Icon Settings (Internal Data URI for Stability) -->
+    <link rel="apple-touch-icon"
+        href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTgwIiBoZWlnaHQ9IjE4MCIgdmlld0JveD0iMCAwIDE4MCAxODAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGRlZnM+PHJhZGlhbEdyYWRpZW50IGlkPSJncmFkIiBjeD0iNTAlIiBjeT0iNTAlIiByPSI1MCUiPjxzdG9wIG9mZnNldD0iMCUiIHN0eWxlPSJzdG9wLWNvbG9yOiMwYTExMjg7c3RvcC1vcGFjaXR5OjEiIC8+PHN0b3Agb2Zmc2V0PSIxMDAlIiBzdHlsZT0ic3RvcC1jb2xvcjojMDEwMjA0O3N0b3Atb3BhY2l0eToxIiAvPjwvcmFkaWFsR3JhZGllbnQ+PGZpbHRlciBpZD0iZ2xvdyI+PGZlR2F1c3NpYW5CbHVyIHN0ZERldmlhdGlvbj0iMy41IiByZXN1bHQ9ImNvbG9yZWRCbHVyIi8+PGZlTWVyZ2U+PGZlTWVyZ2VOb2RlIGluPSJjb2xvcmVkQmx1ciIvPjxmZU1lcmdlTm9kZSBpbj0iU291cmNlR3JhcGhpYyIvPjwvZmVNZXJnZT48L2ZpbHRlcj48L2RlZnM+PHJlY3Qgd2lkdGg9IjE4MCIgaGVpZ2h0PSIxODAiIHJ4PSI0MCIgZmlsbD0idXJsKCNncmFkKSIvPjxnIGZpbHRlcj0idXJsKCNnbG93KSI+PHBhdGggZD0iTTkwIDQwIEwxMTUgMTAwIEwxMTUgMTMwIEw5MCAxMjAgTDY1IDEzMCBMNjUgMTAwIFoiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzAwZjBmZiIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cGF0aCBkPSJNNzUgMTMwIEw2NSAxNDUgTDgwIDE0MCBaIiBmaWxsPSIjZmYwMDdmIiBvcGFjaXR5PSIwLjgiLz48cGF0aCBkPSJNMTA1IDEzMCBMMTE1IDE0NSBMMTAwIDE0MCBaIiBmaWxsPSIjZmYwMDdmIiBvcGFjaXR5PSIwLjgiLz48cGF0aCBkPSJNOTAgMTI1IEw5NSAxNTAgTDg1IDE1MCBaIiBmaWxsPSIjMDBmMGZmIiBvcGFjaXR5PSIwLjkiLz48Y2lyY2xlIGN4PSI5MCIgY3k9IjgwIiByPSIxMCIgc3Ryb2tlPSIjMDBmMGZmIiBzdHJva2Utd2lkdGg9IjIiIGZpbGw9Im5vbmUiLz48L2c+PC9zdmc+">
+    <link rel="icon" type="image/svg+xml" href="apple-touch-icon.svg">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Portfolio">
+    <link rel="stylesheet" href="style.css?v=3.6">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+</head>
+
+<body>
+    <div id="jackpotGlobalOverlay"></div>
+    <div class="space-bg">
+        <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"
+            style="opacity: 0.8; position: absolute; pointer-events: none;">
+            <defs>
+                <linearGradient id="rocketThrust" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#00f0ff" stop-opacity="0.8" />
+                    <stop offset="100%" stop-color="#ff007f" stop-opacity="0" />
+                </linearGradient>
+                <radialGradient id="nebulaGlow" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#8b5cf6" stop-opacity="0.15" />
+                    <stop offset="100%" stop-color="#000" stop-opacity="0" />
+                </radialGradient>
+            </defs>
+            <!-- Nebulae (Static background glow) -->
+            <circle cx="20%" cy="30%" r="300" fill="url(#nebulaGlow)" class="nebdrift" />
+            <circle cx="80%" cy="70%" r="400" fill="url(#nebulaGlow)" style="animation-delay:-15s;" class="nebdrift" />
+
+            <g class="stars-layer">
+                <circle cx="10%" cy="20%" r="1" fill="#fff" class="twinkle1" />
+                <circle cx="30%" cy="15%" r="0.8" fill="#fff" class="twinkle2" />
+                <circle cx="50%" cy="10%" r="1.2" fill="#fff" class="twinkle3" />
+                <circle cx="70%" cy="30%" r="0.7" fill="#fff" class="twinkle1" />
+                <circle cx="90%" cy="25%" r="0.9" fill="#fff" class="twinkle4" />
+                <circle cx="15%" cy="80%" r="1.1" fill="#fff" class="twinkle2" />
+                <circle cx="40%" cy="85%" r="0.7" fill="#fff" class="twinkle3" />
+                <circle cx="65%" cy="90%" r="1" fill="#fff" class="twinkle1" />
+                <circle cx="85%" cy="75%" r="0.8" fill="#fff" class="twinkle4" />
+                <circle cx="25%" cy="50%" r="0.5" fill="#fff" class="twinkle2" />
+            </g>
+        </svg>
+    </div>
+
+    <!-- 右上固定ハンバーガーメニュー -->
+    <button id="hamburgerBtn" class="hamburger-btn fixed-hamburger" aria-label="Open Analytics">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <!-- Rocket Shape -->
+            <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z" />
+            <path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z" />
+            <path d="M9 12H4s.55-3.03 2-5c1.62-2.2 5-3 5-3" />
+            <path d="M12 15v5s3.03-.55 5-2c2.2-1.62 3-5 3-5" />
+        </svg>
+    </button>
+
+    <div class="app-container">
+        <header>
+            <div class="header-inner">
+                <div class="header-title">
+                    <h1 id="mainTitle" class="neon-title">
+                        <span class="word-group">
+                            <span class="neon-txt-cyan">K</span><span class="neon-txt-cyan">I</span><span
+                                class="neon-txt-cyan flicker-subtle">N</span><span class="neon-txt-cyan">O</span><span
+                                class="neon-txt-cyan">K</span><span class="neon-txt-cyan">O</span>
+                        </span>
+                        <span class="word-group">
+                            <span class="neon-txt-purple">P</span><span class="neon-txt-purple">O</span><span
+                                class="neon-txt-purple">R</span><span class="neon-txt-purple flicker-bad">T</span><span
+                                class="neon-txt-purple">F</span><span class="neon-txt-purple">O</span><span
+                                class="neon-txt-purple">L</span><span
+                                class="neon-txt-purple flicker-subtle">I</span><span class="neon-txt-purple">O</span>
+                        </span>
+                    </h1>
+                    <p>Track your digital assets</p>
+                </div>
+                <!-- 中央寄せの為替レート -->
+                <div class="exchange-rates">
+                    <div class="exchange-rate-badge">
+                        <span class="rate-label">USD/JPY</span>
+                        <span id="usdJpyRate" class="rate-value">---.--</span>
+                    </div>
+                    <div class="exchange-rate-badge btc-rate-badge">
+                        <span class="rate-label">BTC</span>
+                        <span id="btcJpyRate" class="rate-value"
+                            style="font-size: 0.95rem; white-space: nowrap;">¥---,---,---</span>
+                        <span id="btcUsdRate"
+                            style="font-size: 0.8rem; color: var(--text-muted); font-weight: 600; font-family: var(--font-mono); white-space: nowrap;">($---,---)</span>
+                        <span id="btcChangeRate"
+                            style="font-size: 0.8rem; font-weight: 600; font-family: var(--font-mono); white-space: nowrap;"></span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <section class="summary-section">
+            <div class="glass-card total-balance-card">
+                <!-- Local Star Shower Canvas -->
+                <canvas id="cardJackpotCanvas" class="card-jackpot-canvas"></canvas>
+
+                <div class="balance-header">
+                    <h2>Total Balance</h2>
+                    <button id="toggleBalanceBtn" class="icon-btn" aria-label="Toggle Visibility"></button>
+                </div>
+
+                <div class="balance-wrapper">
+                    <span class="currency JPY-currency">¥</span>
+                    <span id="totalBalance" class="balance-amount">0</span>
+                </div>
+                <div class="balance-usd">
+                    <span class="currency USD-currency">$</span>
+                    <span id="totalBalanceUsd" class="balance-amount-usd">0.00</span>
+                </div>
+                <!-- Grand Total P/L -->
+                <div id="grandTotalPnl" class="balance-difference hidden"
+                    style="margin-top: 0.5rem; background: rgba(255,255,255,0.05);">
+                    <span class="pnl-label" style="font-size: 0.8rem; opacity: 0.8; margin-right: 0.5rem;">Total P/L:
+                    </span>
+                    <span id="totalPnlAmount">--</span>
+                </div>
+                <div id="balanceDifference" class="balance-difference hidden" onclick="toggleChangeBreakdown(event)"
+                    style="cursor: pointer;">
+                    <span id="diffAmount">--</span>
+                    <span id="diffPercentage" class="diff-percentage">(--%)</span>
+                </div>
+                <div id="loadingIndicator" class="loading">Loading universe...</div>
+            </div>
+        </section>
+
+        <section class="main-content">
+            <div class="left-column">
+                <div class="glass-card asset-list-card">
+                    <div class="card-header-row">
+                        <h3>Assets</h3>
+                        <button id="addAssetBtn" class="add-coin-btn">＋ Add Asset</button>
+                    </div>
+                    <div class="table-container">
+                        <table id="assetTable">
+                            <thead>
+                                <tr>
+                                    <th>銘柄情報</th>
+                                    <th>価格</th>
+                                    <th>保有情報</th>
+                                    <th>割合</th>
+                                </tr>
+                            </thead>
+                            <tbody id="assetTableBody">
+                                <!-- JSで動的に追加されます -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="glass-card converter-card">
+                    <h3>Currency Converter</h3>
+                    <div class="converter-inputs">
+                        <div class="input-group">
+                            <label>JPY (¥)</label>
+                            <input type="number" id="convJpy" class="input-elegant" placeholder="0">
+                        </div>
+                        <div class="swap-icon">⇄</div>
+                        <div class="input-group">
+                            <label>USD ($)</label>
+                            <input type="number" id="convUsd" class="input-elegant" placeholder="0.00">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- 銘柄追加モーダル -->
+    <div id="addAssetModal" class="modal-overlay">
+        <div class="glass-card modal-content">
+            <div class="modal-header">
+                <h3>Add New Crypto Asset</h3>
+                <button class="modal-close" id="closeModalBtn">✕</button>
+            </div>
+            <div class="modal-body">
+                <div class="input-group-alt">
+                    <label>Ticker Symbol (e.g. BTC, ETH)</label>
+                    <input type="text" id="newAssetSymbol" placeholder="SOL" maxlength="10">
+                </div>
+                <div class="input-group-alt">
+                    <label>CoinGecko ID (optional for API price)</label>
+                    <input type="text" id="newAssetCgId" placeholder="solana">
+                    <small>Leave blank for manual price tracking</small>
+                </div>
+                <div class="modal-footer">
+                    <button id="submitAddAsset" class="submit-btn">Add to Universe</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Daily Breakdown Modal -->
+    <div id="changeBreakdown" class="modal-overlay" onclick="toggleChangeBreakdown(event)">
+        <div class="glass-card modal-content breakdown-content" onclick="event.stopPropagation()"
+            style="width: auto; min-width: 280px; max-width: 90%; position: relative; overflow: hidden; border: 1px solid rgba(0,240,255,0.2); box-shadow: 0 0 30px rgba(0,0,0,0.8), inset 0 0 15px rgba(0,240,255,0.05); background: url('rocket-bg.jpg') center/cover no-repeat, rgba(4, 8, 18, 0.95); background-blend-mode: overlay;">
+            <div class="modal-header"
+                style="position: relative; z-index: 1; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 0.5rem; margin-bottom: 1rem;">
+                <h3
+                    style="font-size: 0.9rem; color: var(--text-muted); text-transform: uppercase; text-shadow: 0 0 10px rgba(0,0,0,0.8);">
+                    24h Movers (価格変動要因)</h3>
+                <button onclick="toggleChangeBreakdown(event)" class="modal-close">✕</button>
+            </div>
+            <div id="breakdownList" class="breakdown-list"
+                style="position: relative; z-index: 1; display: flex; flex-direction: column; gap: 0.8rem;">
+                <!-- Filled by JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Confirm Modal -->
+    <div id="confirmModal" class="modal-overlay">
+        <div class="glass-card modal-content" style="max-width: 320px; text-align: center; padding: 2rem 1.5rem;">
+            <div class="modal-body">
+                <h4 id="confirmMessage" style="margin-bottom: 1.5rem; font-size: 1.1rem; color: #fff;">確認</h4>
+                <div style="display: flex; gap: 1rem;">
+                    <button id="confirmCancelBtn" class="submit-btn"
+                        style="background: rgba(255,255,255,0.1); color: #fff; flex: 1;">キャンセル</button>
+                    <button id="confirmOkBtn" class="submit-btn"
+                        style="background: var(--negative); color: #fff; flex: 1;">削除</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 引き出し（Drawer）: アナリティクス用 -->
+    <div id="chartDrawer" class="drawer-overlay">
+        <div class="drawer-content">
+            <div class="drawer-header">
+                <h2>Space Analytics</h2>
+            </div>
+
+            <div class="drawer-scroll-area">
+                <div class="glass-card chart-card">
+                    <h3>Total Asset History</h3>
+                    <div class="chart-container" style="position: relative;">
+                        <div id="noHistoryDataMessage" class="hidden-msg">No history data</div>
+                        <canvas id="historyChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="glass-card chart-card history-card">
+                    <h3>Asset Change History</h3>
+                    <div id="assetChangeHistoryList" class="history-list">
+                        <!-- JSで動的に追加されます -->
+                    </div>
+                </div>
+
+                <div class="glass-card chart-card risk-card">
+                    <h3>Risk Analysis</h3>
+                    <div id="riskAnalysisContainer" class="risk-container">
+                        <!-- JSで動的に追加されます -->
+                    </div>
+                </div>
+
+                <div class="glass-card drawer-card" style="margin-bottom: 1.5rem;">
+                    <div class="drawer-header-row">
+                        <h3>Wallet Distribution</h3>
+                        <button class="edit-wallet-btn" id="toggleWalletEditBtn">✏️ Edit</button>
+                    </div>
+                    <div id="walletDistributionContainer" style="display: flex; flex-direction: column; gap: 0.6rem;">
+                    </div>
+                </div>
+
+                <div class="glass-card drawer-card" style="margin-bottom: 1.5rem;">
+                    <h3>Market Price Trend (7D)</h3>
+                    <div id="drawerChartsContainer"
+                        style="display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1rem;">
+                    </div>
+                </div>
+
+                <div class="glass-card chart-card">
+                    <h3 style="margin-bottom: 0.5rem;">Asset Distribution</h3>
+                    <div class="chart-container" style="position: relative; height: 260px; margin-top: 0.5rem;">
+                        <div id="noDataMessage" class="hidden-msg">No data available</div>
+                        <canvas id="portfolioChart"></canvas>
+                    </div>
+                    <div id="customChartLegend"
+                        style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; margin-top: 1.5rem; padding: 0 0.5rem;">
+                    </div>
+                </div>
+
+                <!-- Detailed Sound Controls -->
+                <div class="glass-card drawer-card sound-controls-card" style="margin-bottom: 1.5rem;">
+                    <h3>サウンド設定 (Sound Settings)</h3>
+                    <div class="sound-setting-list">
+                        <!-- Master Toggle -->
+                        <div class="sound-setting-item master-setting">
+                            <div class="sound-setting-info">
+                                <span class="setting-title">マスターサウンド</span>
+                                <span class="setting-desc">すべてのサウンドを一括で切り替えます</span>
+                            </div>
+                            <label class="cyber-switch master-switch">
+                                <input type="checkbox" id="sound-master-toggle" checked>
+                                <span class="switch-slider"></span>
+                            </label>
+                        </div>
+
+                        <div class="setting-separator"></div>
+
+                        <div class="sound-setting-item">
+                            <div class="sound-setting-info">
+                                <span class="setting-title">ナビゲーション</span>
+                                <span class="setting-desc">ドロワーやモーダルの開閉音</span>
+                            </div>
+                            <div class="sound-setting-controls">
+                                <div class="vol-selector" data-category="nav">
+                                    <span class="vol-bar" data-level="1"></span>
+                                    <span class="vol-bar" data-level="2"></span>
+                                    <span class="vol-bar" data-level="3"></span>
+                                </div>
+                                <label class="cyber-switch">
+                                    <input type="checkbox" id="sound-nav-toggle" checked>
+                                    <span class="switch-slider"></span>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="sound-setting-item">
+                            <div class="sound-setting-info">
+                                <span class="setting-title">操作フィードバック</span>
+                                <span class="setting-desc">ボタンクリックや情報切り替え音</span>
+                            </div>
+                            <div class="sound-setting-controls">
+                                <div class="vol-selector" data-category="int">
+                                    <span class="vol-bar" data-level="1"></span>
+                                    <span class="vol-bar" data-level="2"></span>
+                                    <span class="vol-bar" data-level="3"></span>
+                                </div>
+                                <label class="cyber-switch">
+                                    <input type="checkbox" id="sound-int-toggle" checked>
+                                    <span class="switch-slider"></span>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="sound-setting-item">
+                            <div class="sound-setting-info">
+                                <span class="setting-title">システム通知</span>
+                                <span class="setting-desc">起動・追加・削除時の通知音</span>
+                            </div>
+                            <div class="sound-setting-controls">
+                                <div class="vol-selector" data-category="sys">
+                                    <span class="vol-bar" data-level="1"></span>
+                                    <span class="vol-bar" data-level="2"></span>
+                                    <span class="vol-bar" data-level="3"></span>
+                                </div>
+                                <label class="cyber-switch">
+                                    <input type="checkbox" id="sound-sys-toggle" checked>
+                                    <span class="switch-slider"></span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <button id="closeDrawerBtn" class="drawer-close-btn" aria-label="Close">✕</button>
+        </div>
+    </div>
+
+    <!-- SPACE JACKPOT OVERLAY (Neo-Neon Mode) -->
+    <div id="jackpotOverlay" class="jackpot-overlay">
+        <canvas id="jackpotCanvas"></canvas>
+        <div class="jackpot-content">
+            <div id="jackpotDisplayAmount" class="jackpot-dazzle-amount"></div>
+            <div id="jackpotDisplayPercent" class="jackpot-dazzle-percent"></div>
+            <div class="jackpot-rays"></div>
+        </div>
+    </div>
+
+    <!-- SPACE NEON PUSH UI -->
+    <div id="jackpotPushContainer" class="jackpot-push-container">
+        <div class="neon-orb-aura"></div>
+        <button id="jackpotPushBtn" class="space-neon-btn">
+            <div class="btn-inner-ring"></div>
+            <div class="btn-core">
+                <span class="push-label">PUSH</span>
+            </div>
+        </button>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js?v=3.0"></script>
+</body>
+
+</html>
